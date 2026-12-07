@@ -2,7 +2,7 @@
 black==26.10.1
 fakeredis[lua]==2.41.0
 Flask-Testing==0.8.1
-pandas-stubs==3.1.0.261029
+pandas-stubs==3.1.2.261202
 pytest==9.2.0
 pytest-randomly==5.1.0
 pytest-xdist[psutil]==3.8.0
