@@ -9,14 +9,14 @@ haversine==2.9.0
 lightgbm==4.7.0
 matplotlib==3.11.2
 numpy==2.5.5
-pandas==3.1.1
+pandas==3.1.2
 prometheus-flask-exporter==0.23.2
 PyGithub==2.10.0
 pymongo==4.18.3
 pytz==2026.6
 redis==8.2.0
 requests==2.34.2
-rq==3.0.0
+rq==3.0.1
 scikit-learn==1.9.1
 scipy==1.18.1
 seaborn==0.13.2
