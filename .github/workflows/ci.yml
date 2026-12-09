@@ -96,6 +96,21 @@ jobs:
           echo "$verdict: $reason"
           echo "$verdict: $reason" >> "$GITHUB_STEP_SUMMARY"
 
+      # A blob committed with CRLF against .gitattributes (Dependabot does not apply it) shows as
+      # modified in every clone, but only where an explicit `text` or `eol=` attribute applies
+      # (`attr/text` below): git leaves a CRLF blob under text=auto, or with no attribute, alone.
+      # This fails on such a blob, CRLF in all lines or some, before anything slow runs. It sits in a
+      # job auto-merge needs, so it also stops a Dependabot bump that commits one: renormalise on
+      # that branch, push, and merge it by hand.
+      - name: Line-ending guard
+        run: |
+          crlf=$(git ls-files --eol | awk '($1=="i/crlf" || $1=="i/mixed") && $3=="attr/text"')
+          if [ -n "$crlf" ]; then
+            echo "$crlf"
+            echo "::error::These files are stored with CRLF line endings. Run 'git add --renormalize <file>' on each and commit the result."
+            exit 1
+          fi
+
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
