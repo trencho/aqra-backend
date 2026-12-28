@@ -24,4 +24,4 @@ statsmodels==0.15.0
 urllib3==2.8.1
 waitress==3.0.2
 Werkzeug==3.1.9
-xgboost==3.4.1
+xgboost==3.5.0
